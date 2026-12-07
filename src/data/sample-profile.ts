@@ -2,8 +2,50 @@ import { UserProfile } from "@/types";
 
 export const SAMPLE_PROFILES: { label: string; badge: string; profile: UserProfile }[] = [
   {
+    label: "Bhumit Solanki — IIIT Vadodara CSE & Full-Stack",
+    badge: "My CV (Bhumit)",
+    profile: {
+      fullName: "Bhumit Jayeshkumar Solanki",
+      email: "bhumit2322@gmail.com",
+      currentRoleOrDegree: "B.Tech CSE, IIIT Vadodara (2023–2027, CPI 7.36)",
+      targetRole: "Founding / Full-Stack & AI Engineer",
+      preferredCity: "Bengaluru",
+      preferredSectors: ["DevTools & SaaS", "AI & Agents", "Fintech"],
+      education: ["IIIT Vadodara (B.Tech Computer Science & Engineering)"],
+      pastCompanies: ["Edgenius Skillfied Mentor Pvt. Ltd."],
+      skills: [
+        "React.js",
+        "Next.js",
+        "Node.js",
+        "Express.js",
+        "Python",
+        "JavaScript",
+        "C++",
+        "SQL",
+        "MongoDB",
+        "MySQL",
+        "Redis",
+        "Flask",
+        "REST APIs",
+        "Machine Learning",
+      ],
+      interests: [
+        "Developer Tools",
+        "AI Agents",
+        "Full-Stack Systems",
+        "Open Source",
+        "Security / CTF",
+      ],
+      notableProject:
+        "Built Code Playground (full-stack multi-language IDE with Monaco Editor & Judge0 API) and AssemblyX (browser-based x86/ARM/MIPS32 Assembly IDE), plus ranked 27th in a national CTF",
+      whyStartups:
+        "High-ownership full-stack builder with experience shipping MERN, Flask, RBAC, and developer-tooling projects end-to-end.",
+      cvFileName: "Bhumit_Solanki_Resume.pdf",
+    },
+  },
+  {
     label: "Aarav Mehta — IIT Madras CS & AI Systems",
-    badge: "AI / Full-Stack",
+    badge: "Demo: IITM AI",
     profile: {
       fullName: "Aarav Mehta",
       email: "aarav.mehta.demo@example.com",
@@ -34,7 +76,7 @@ export const SAMPLE_PROFILES: { label: string; badge: string; profile: UserProfi
   },
   {
     label: "Diya Nair — BITS Pilani Product & Fintech",
-    badge: "Product / Founder's Office",
+    badge: "Demo: BITS Product",
     profile: {
       fullName: "Diya Nair",
       email: "diya.nair.demo@example.com",

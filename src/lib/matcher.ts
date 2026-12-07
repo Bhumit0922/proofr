@@ -112,6 +112,18 @@ function matchEducation(
   const founderIsPremier = founder.institutions.some((i) =>
     /(bits|iiit|iim|isb|stanford|harvard|oxford|cmu|georgia)/i.test(i)
   );
+  const userIsIIIT = /\biiit\b/i.test(userEduText);
+  const founderIsIIIT = founder.institutions.some((i) => i.startsWith("iiit"));
+  if (userIsIIIT && founderIsIIIT) {
+    return {
+      score: 18,
+      hook: {
+        category: "Education",
+        label: "IIIT Alumni Network",
+        detail: `Fellow IIIT engineering background (${founder.education[0]}).`,
+      },
+    };
+  }
   if (userIsPremier && founderIsPremier) {
     return {
       score: 10,

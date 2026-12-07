@@ -69,6 +69,12 @@ export function ReviewSendStep({
   const [ollamaNotice, setOllamaNotice] = useState<string | null>(null);
 
   useEffect(() => {
+    if (user.email) {
+      setTestRecipient(user.email);
+    }
+  }, [user.email]);
+
+  useEffect(() => {
     if (!activeMatch) return;
     const existing = outreachMap[activeMatch.founder.id];
     const base = generateFactGroundedEmail(user, activeMatch, tone);

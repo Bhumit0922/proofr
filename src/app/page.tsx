@@ -24,7 +24,7 @@ import { OutreachRecord, OutreachStatus, UserProfile } from "@/types";
 
 type StepId = "background" | "people" | "profile" | "review" | "track";
 
-const STORAGE_PROFILE_KEY = "warmline_user_profile_v1";
+const STORAGE_PROFILE_KEY = "warmline_user_profile_v2";
 const STORAGE_OUTREACH_KEY = "warmline_outreach_v1";
 
 export default function HomePage() {
