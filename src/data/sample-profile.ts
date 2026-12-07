@@ -3,7 +3,7 @@ import { UserProfile } from "@/types";
 export const SAMPLE_PROFILES: { label: string; badge: string; profile: UserProfile }[] = [
   {
     label: "Aarav Mehta — IIT Madras CS & AI Systems",
-    badge: "AI / Full-Stack",
+    badge: "Demo: IITM AI",
     profile: {
       fullName: "Aarav Mehta",
       email: "aarav.mehta.demo@example.com",
@@ -34,7 +34,7 @@ export const SAMPLE_PROFILES: { label: string; badge: string; profile: UserProfi
   },
   {
     label: "Diya Nair — BITS Pilani Product & Fintech",
-    badge: "Product / Founder's Office",
+    badge: "Demo: BITS Product",
     profile: {
       fullName: "Diya Nair",
       email: "diya.nair.demo@example.com",

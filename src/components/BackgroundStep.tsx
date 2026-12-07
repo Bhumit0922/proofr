@@ -311,18 +311,33 @@ export function BackgroundStep({
               </div>
               <div>
                 <label className="text-xs font-medium text-slate-600">
-                  Current Degree / Role
+                  Your Email (for test sends)
                 </label>
                 <input
-                  type="text"
-                  value={profile.currentRoleOrDegree}
+                  type="email"
+                  value={profile.email}
                   onChange={(e) =>
-                    onChange({ ...profile, currentRoleOrDegree: e.target.value })
+                    onChange({ ...profile, email: e.target.value })
                   }
-                  placeholder="e.g. B.Tech CS, IIT Madras"
+                  placeholder="you@example.com"
                   className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
                 />
               </div>
+            </div>
+
+            <div>
+              <label className="text-xs font-medium text-slate-600">
+                Current Degree / Role
+              </label>
+              <input
+                type="text"
+                value={profile.currentRoleOrDegree}
+                onChange={(e) =>
+                  onChange({ ...profile, currentRoleOrDegree: e.target.value })
+                }
+                placeholder="e.g. B.Tech Computer Science, IIT Madras"
+                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+              />
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

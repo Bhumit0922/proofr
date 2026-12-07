@@ -17,19 +17,19 @@ import { OutreachTrackerStep } from "@/components/OutreachTrackerStep";
 import { ProfileViewStep } from "@/components/ProfileViewStep";
 import { RankedListStep } from "@/components/RankedListStep";
 import { ReviewSendStep } from "@/components/ReviewSendStep";
-import { SAMPLE_PROFILES } from "@/data/sample-profile";
+import { EMPTY_PROFILE } from "@/data/sample-profile";
 import { STARTUPS } from "@/data/startups";
 import { rankFoundersForUser } from "@/lib/matcher";
 import { OutreachRecord, OutreachStatus, UserProfile } from "@/types";
 
 type StepId = "background" | "people" | "profile" | "review" | "track";
 
-const STORAGE_PROFILE_KEY = "warmline_user_profile_v1";
+const STORAGE_PROFILE_KEY = "warmline_user_profile_v3";
 const STORAGE_OUTREACH_KEY = "warmline_outreach_v1";
 
 export default function HomePage() {
   const [step, setStep] = useState<StepId>("background");
-  const [profile, setProfile] = useState<UserProfile>(SAMPLE_PROFILES[0].profile);
+  const [profile, setProfile] = useState<UserProfile>(EMPTY_PROFILE);
   const [selectedFounderId, setSelectedFounderId] = useState<string>("");
   const [outreachMap, setOutreachMap] = useState<
     Record<string, OutreachRecord>

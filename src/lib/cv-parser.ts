@@ -11,7 +11,9 @@ const KNOWN_INSTITUTIONS: { pattern: RegExp; label: string }[] = [
   { pattern: /\b(iit\s*hyderabad|iith)\b/i, label: "IIT Hyderabad" },
   { pattern: /\b(bits\s*pilani|birla institute of technology and science|bits\s*goa|bits\s*hyderabad)\b/i, label: "BITS Pilani" },
   { pattern: /\b(iiit\s*hyderabad|iiith|international institute of information technology\s*,?\s*hyderabad)\b/i, label: "IIIT Hyderabad" },
+  { pattern: /\b(iiit\s*vadodara|iiitv|indian institute of information technology\s*,?\s*vadodara)\b/i, label: "IIIT Vadodara" },
   { pattern: /\b(iiit\s*bangalore|iiitb)\b/i, label: "IIIT Bangalore" },
+  { pattern: /\b(iiit\s*[a-z]+|indian institute of information technology\s+[a-z]+)\b/i, label: "IIIT" },
   { pattern: /\b(nit\s*trichy|nit\s*surathkal|nit\s*warangal|national institute of technology)\b/i, label: "NIT" },
   { pattern: /\b(iim\s*ahmedabad|iima)\b/i, label: "IIM Ahmedabad" },
   { pattern: /\b(iim\s*bangalore|iimb)\b/i, label: "IIM Bangalore" },
@@ -71,11 +73,17 @@ const KNOWN_SKILLS: string[] = [
   "Python",
   "TypeScript",
   "JavaScript",
+  "React.js",
   "React",
   "Next.js",
+  "Redux Toolkit",
+  "Tailwind CSS",
   "Node.js",
+  "Express.js",
+  "Flask",
   "PyTorch",
   "TensorFlow",
+  "Machine Learning",
   "LLM",
   "AI Agents",
   "RAG",
@@ -86,16 +94,25 @@ const KNOWN_SKILLS: string[] = [
   "Rust",
   "Java",
   "C++",
+  "C",
   "SQL",
   "PostgreSQL",
+  "MySQL",
   "MongoDB",
+  "NeonDB",
   "Redis",
+  "Drizzle ORM",
+  "Zod",
+  "JWT",
+  "RBAC",
   "Docker",
   "Kubernetes",
   "AWS",
   "GCP",
   "GraphQL",
   "REST APIs",
+  "Postman",
+  "Monaco Editor",
   "Distributed Systems",
   "Data Engineering",
   "Product Management",
@@ -212,17 +229,17 @@ export function extractFactsFromCvText(
   const educationMatches: string[] = [];
   for (const inst of KNOWN_INSTITUTIONS) {
     if (inst.pattern.test(text)) {
+      if (inst.label === "IIIT" && educationMatches.some((e) => e.startsWith("IIIT"))) {
+        continue;
+      }
       educationMatches.push(inst.label);
     }
   }
-  const eduLines = extractSectionLines(text, /^education\b/i);
-  for (const line of eduLines) {
-    if (/(b\.?tech|m\.?tech|b\.?e\.?|mba|b\.?sc|m\.?s\.?|phd|university|institute|college)/i.test(line)) {
-      if (line.length <= 95 && educationMatches.length < 4) {
-        const alreadyCovered = educationMatches.some((e) =>
-          line.toLowerCase().includes(e.toLowerCase())
-        );
-        if (!alreadyCovered) {
+  if (educationMatches.length === 0) {
+    const eduLines = extractSectionLines(text, /^education\b/i);
+    for (const line of eduLines) {
+      if (/(b\.?tech|m\.?tech|b\.?e\.?|mba|b\.?sc|m\.?s\.?|phd|university|institute|college)/i.test(line)) {
+        if (line.length <= 95 && educationMatches.length < 3) {
           educationMatches.push(line.replace(/^[•\-*]\s*/, ""));
         }
       }
@@ -239,12 +256,23 @@ export function extractFactsFromCvText(
   }
   // Also catch "Intern at X" / "Engineer at X" / "Worked at X"
   const atCompanyRegex =
-    /\b(?:intern|engineer|developer|analyst|manager|associate|fellow|lead)\s+(?:at|@)\s+([A-Z][A-Za-z0-9.&\- ]{2,28})/g;
+    /\b(?:intern|engineer|developer|analyst|manager|associate|fellow|lead)\s+(?:at|@)\s+([A-Z][A-Za-z0-9.&\- ]{2,35})/g;
   let match: RegExpExecArray | null;
   while ((match = atCompanyRegex.exec(text)) !== null) {
     const candidate = match[1].split(/[,\n(|•]/)[0].trim();
-    if (candidate.length >= 2 && candidate.length <= 28) {
+    if (candidate.length >= 2 && candidate.length <= 35) {
       companyMatches.push(candidate);
+    }
+  }
+  // Catch standalone company line directly above an Experience role line (e.g., "Edgenius Skillfied Mentor Pvt. Ltd.\nFull Stack Developer Intern")
+  const expLines = extractSectionLines(text, /^(experience|work experience|internships)\b/i);
+  for (let i = 0; i < expLines.length; i++) {
+    const line = expLines[i];
+    if (/(pvt\.?\s*ltd\.?|private limited|technologies|labs|inc\.?|corp\.?)/i.test(line)) {
+      const cleanComp = line.replace(/\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b.*$/i, "").trim();
+      if (cleanComp.length >= 3 && cleanComp.length <= 50) {
+        companyMatches.push(cleanComp);
+      }
     }
   }
 
