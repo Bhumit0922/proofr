@@ -319,11 +319,7 @@ export function BackgroundStep({
                   onChange={(e) =>
                     onChange({ ...profile, email: e.target.value })
                   }
-<<<<<<< HEAD
                   placeholder="you@example.com"
-=======
-                  placeholder="you@gmail.com"
->>>>>>> a029f6860c37489567cb7e4705eb948dc5f4223d
                   className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
                 />
               </div>
@@ -339,11 +335,7 @@ export function BackgroundStep({
                 onChange={(e) =>
                   onChange({ ...profile, currentRoleOrDegree: e.target.value })
                 }
-<<<<<<< HEAD
                 placeholder="e.g. B.Tech Computer Science, IIT Madras"
-=======
-                placeholder="e.g. B.Tech CSE, IIIT Vadodara"
->>>>>>> a029f6860c37489567cb7e4705eb948dc5f4223d
                 className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
               />
             </div>
